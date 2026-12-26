@@ -5,7 +5,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#1a7f37">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--ac:#1a7f37;--ac-d:#146c2e;--bd:#d6dae0;--mut:#66707c;--bg:#eef1f4;--card:#fff;--soft:#f2faf4;--amber:#fff7e0;--wsl:44px;--wid:124px;--wname:196px}
+:root{--ac:#1a7f37;--ac-d:#146c2e;--bd:#d6dae0;--mut:#66707c;--bg:#eef1f4;--card:#fff;--soft:#f2faf4;--amber:#fff7e0;--wsl:38px;--wid:112px;--wname:178px}
 *{box-sizing:border-box}html,body{overflow-x:hidden}
 body{margin:0;font:15px Roboto,Arial,sans-serif;background:var(--bg);color:#14181d}
 button,input,select{font:inherit}
@@ -34,47 +34,43 @@ main{max-width:1500px;margin:0 auto;padding:14px}
 #filters{padding:14px 16px 12px;margin-bottom:12px}
 #filters .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 12px}
 #filters label{display:block;font-size:12px;font-weight:500;color:var(--mut);margin-bottom:4px}
-#filters select,#filters input[type=search],#filters input[type=date]{width:100%;min-height:46px;padding:9px 10px;font-size:16px;border:1px solid var(--bd);border-radius:9px;background:#fff;color:#14181d}
-#filters select:focus,#filters input:focus{outline:2px solid var(--ac);outline-offset:1px;border-color:var(--ac)}
-#filters .row2{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:12px}
-#filters .row2 .grow{flex:1 1 220px}
-#filters .adddate{display:flex;gap:8px;align-items:end}
-#filters .adddate input{width:auto}
-#chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
-.chip{background:var(--soft);border:1px solid #cfe6d4;color:#14532d;border-radius:20px;padding:4px 11px;font-size:13px}
-.chip b{font-weight:700}
+#filters select{width:100%;min-height:46px;padding:9px 10px;font-size:16px;border:1px solid var(--bd);border-radius:9px;background:#fff;color:#14181d}
+#filters select:focus{outline:2px solid var(--ac);outline-offset:1px;border-color:var(--ac)}
 /* toolbar: Edit/Cancel share one fixed slot; Update is pinned right with its space always reserved */
-#toolbar{position:sticky;top:53px;z-index:25;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:8px 10px;margin-bottom:12px;box-shadow:0 1px 4px #0001}
-#bEdit{width:178px;flex:none}
-#st{color:var(--mut);font-size:13.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#toolbar{position:sticky;top:53px;z-index:25;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:8px 10px;margin-bottom:12px;box-shadow:0 1px 4px #0001}
+#toolbar button{flex:none;line-height:1.15;padding:8px 10px}
+#nd{flex:none;width:150px;min-height:46px;padding:8px;font-size:15px;border:1px solid var(--bd);border-radius:9px;background:#fff;color:#14181d}
+#nd:focus{outline:2px solid var(--ac);outline-offset:1px;border-color:var(--ac)}
+#bEdit{width:158px}
+#st{color:var(--mut);font-size:13px;min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #st .dirty{color:#b45309;font-weight:700}
-#bUp{margin-left:auto;width:186px;flex:none;visibility:hidden}
+#bUp{margin-left:auto;width:172px;visibility:hidden}
 #bUp.on{visibility:visible}
 /* ---------- screen grid: one continuous table, all students x all dates ---------- */
 #gridCard{overflow:hidden}
 #gridWrap{overflow:auto;max-height:calc(100dvh - 330px);min-height:300px;position:relative}
 table.g{border-collapse:separate;border-spacing:0;table-layout:fixed;width:max-content;min-width:100%}
 table.g col.c-sl{width:var(--wsl)}table.g col.c-id{width:var(--wid)}table.g col.c-name{width:var(--wname)}
-table.g col.c-d{width:58px}table.g col.c-tot{width:76px}table.g col.c-mk{width:66px}
+table.g col.c-d{width:37px}table.g col.c-tot{width:64px}table.g col.c-mk{width:56px}
 .g th,.g td{border-bottom:1px solid #e3e7ec;border-right:1px solid #e3e7ec;padding:0;text-align:center;background:#fff}
-.g thead th{position:sticky;top:0;z-index:6;background:#f4f7f5;height:64px;font-size:12.5px;line-height:1.2;padding:4px 3px;vertical-align:middle}
+.g thead th{position:sticky;top:0;z-index:6;background:#f4f7f5;height:58px;font-size:12px;line-height:1.2;padding:3px 2px;vertical-align:middle}
 .g tbody td{height:46px;font-size:14.5px}
 .g tbody tr:hover td{background:#fafcfa}
 .g .l{text-align:left;padding:0 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.g td.id{font-weight:700;font-size:13.5px}
+.g td.id{font-weight:700;font-size:11.5px;letter-spacing:-.2px;padding:0 5px}
 .g .fz{position:sticky;z-index:4;background:#fff}
 .g thead .fz{z-index:8;background:#f4f7f5}
 .g .fz1{left:0}.g .fz2{left:var(--wsl)}.g .fz3{left:calc(var(--wsl) + var(--wid));box-shadow:6px 0 6px -6px #0004}
 .g th.dh{cursor:pointer}.g th.dh:hover{background:var(--soft)}
-.g th.dh .dd1{font-size:14px;font-weight:700;display:block}
-.g th.dh .dd2{font-size:11px;color:var(--mut);font-weight:500;display:block}
+.g th.dh .dd1{font-size:10.5px;font-weight:700;display:block;writing-mode:vertical-rl;transform:rotate(180deg);margin:0 auto;letter-spacing:.4px}
+.g th.dh .dd2{font-size:9.5px;color:var(--mut);font-weight:500;display:block;margin-top:2px}
 .g .latest{background:var(--amber)!important}
 .g thead th.latest{box-shadow:inset 0 -3px 0 var(--ac)}
 .g .mini{display:inline-block;width:24px;height:22px;min-height:22px;padding:0;margin:2px 1px 0;font-size:11px;line-height:1;border-radius:6px}
 .g tfoot td{position:sticky;bottom:0;z-index:6;background:#f4f7f5;font-weight:700;height:42px;font-size:13.5px;border-top:2px solid var(--bd)}
 .g tfoot .fz{z-index:8;background:#f4f7f5}
 .cell{display:flex;align-items:center;justify-content:center;gap:3px;width:100%;height:46px;cursor:pointer}
-.cell input{width:23px;height:23px;margin:0;accent-color:var(--ac);cursor:pointer;flex:none}
+.cell input{width:21px;height:21px;margin:0;accent-color:var(--ac);cursor:pointer;flex:none}
 .cell input:disabled{cursor:default}
 .cell .mk{font-weight:700;font-size:13px;width:13px}
 .cell .mk.p{color:var(--ac)}.cell .mk.a{color:#c0392b}.cell .mk.b{color:#9aa3ad}
@@ -129,17 +125,27 @@ table.t{border-collapse:collapse;table-layout:fixed;width:1051px;border:2px soli
 .pg{bottom:0}}
 /* ---------- phones ---------- */
 @media (max-width:680px){
- :root{--wsl:36px;--wid:106px;--wname:152px}
- body{padding-bottom:78px}
- main{padding:10px}
- #topbar{padding:7px 10px}#topbar .t{font-size:15px}#topbar button{padding:6px 9px;font-size:13.5px}
- #filters .grid{grid-template-columns:1fr}
- #filters .adddate{flex:1}#filters .adddate input{flex:1}
- #toolbar{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:40;margin:0;border-radius:0;border-left:0;border-right:0;border-bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
- #bEdit{width:150px}#bUp{width:170px}
+ :root{--wsl:30px;--wid:98px;--wname:108px}
+ main{padding:8px}
+ #topbar{padding:6px 8px;gap:6px}#topbar img{height:28px}#topbar .t{font-size:14px}#topbar .who{display:none}
+ #topbar button{padding:6px 8px;font-size:12.5px;min-height:38px}
+ #filters{padding:10px;margin-bottom:8px}
+ #filters .grid{grid-template-columns:1fr 1fr;gap:8px}
+ #filters .grid>div:nth-child(2){grid-column:1/-1}
+ #filters select{min-height:44px;padding:7px 8px}
+ #toolbar{top:47px;gap:4px;padding:6px;margin-bottom:8px;border-radius:10px}
+ #toolbar button{font-size:11.5px;padding:5px 3px;min-height:46px}
+ #bEdit{width:58px}#bAdd{width:46px}#bReset{width:50px}#bUp{width:70px}
+ #nd{width:102px;min-height:46px;padding:5px 3px;font-size:12.5px}
  #st{display:none}
- #gridWrap{max-height:calc(100dvh - 300px)}
- .g tbody td{height:50px}.cell{height:50px}
+ #gridWrap{max-height:calc(100dvh - 360px);min-height:260px}
+ table.g col.c-d{width:34px}table.g col.c-tot{width:54px}table.g col.c-mk{width:48px}
+ .g thead th{height:54px;font-size:11px}
+ .g tbody td{height:48px;font-size:13px}
+ .g .l{padding:0 6px}
+ .g td.id{font-size:10.5px;padding:0 4px}
+ .cell{height:48px}.cell input{width:22px;height:22px}
+ .g tfoot td{font-size:11.5px}
  .drow .tg button{min-width:82px}
  #daySheet{top:auto;bottom:0;left:0;transform:none;width:100vw;max-height:94dvh;border-radius:18px 18px 0 0}
 }
@@ -163,15 +169,12 @@ table.t{border-collapse:collapse;table-layout:fixed;width:1051px;border:2px soli
  <main>
   <section id="filters" class="card">
    <div class="grid" id="selGrid"></div>
-   <div class="row2">
-    <div class="grow"><label for="q">Search student (ID or name)</label><input type="search" id="q" placeholder="Type to filter the list…" autocomplete="off"></div>
-    <div class="adddate"><div><label for="nd">Class date</label><input type="date" id="nd"></div><button onclick="addDate()">+ Add date</button></div>
-    <button onclick="resetSel()">↺ Reset</button>
-   </div>
-   <div id="chips"></div>
   </section>
   <div id="toolbar">
    <button id="bEdit" onclick="editOrCancel()">✎ Edit attendance</button>
+   <input type="date" id="nd" aria-label="Class date">
+   <button id="bAdd" onclick="addDate()">+ Add date</button>
+   <button id="bReset" onclick="resetSel()">↺ Reset</button>
    <span id="st"></span>
    <button id="bUp" class="p" onclick="save()">Update attendance</button>
   </div>
@@ -203,7 +206,7 @@ const longDate=s=>new Date(s+'T00:00:00').toLocaleDateString('en-GB',{weekday:'l
 /* State. A merged class is identified by Code + CurrentSession + Modality only;
    Batch and EnrollmentSession may each hold several values inside one class. */
 let M=null,sel={},H=null,D=null,dates=[],att={},snap='',editing=false,dirty=false,saving=false,loading=false,pendingFresh=false;
-let query='',dayView=null,scrollLatest=false,reqSeq=0,metaSeq=0,lastFocusRefresh=0;
+let dayView=null,scrollLatest=false,reqSeq=0,metaSeq=0,lastFocusRefresh=0;
 const cache=new Map(); // classKey -> last loaded payload (screen shows it instantly, then refreshes behind)
 const keyOf=c=>[c.Code,c.CurrentSession,c.Modality].join('|');
 const FIELDS=[
@@ -217,6 +220,7 @@ const compatible=s=>M.classes.filter(c=>FIELDS.every(f=>!s[f.k]||f.has(c,s[f.k])
 const heldOf=id=>dates.filter(d=>(att[id]||{})[d]===0||(att[id]||{})[d]===1).length; // blank = not recorded, excluded
 const presentOf=id=>dates.filter(d=>(att[id]||{})[d]===1).length;
 const dayCount=d=>D?D.students.filter(s=>(att[s.StudentID]||{})[d]===1).length:0;
+const maskId=id=>{const s=String(id);return s.length>=13?'***'+s.slice(3,6)+'***'+s.slice(9,12)+'*'+s.slice(-2):s}; // 100261000513101 -> ***261***513*01 (screen only; print keeps the full ID)
 
 /* ---------- selection: every dropdown always lists ALL of this teacher's values ---------- */
 function autoFill(){ // fill in whatever the remaining compatible classes all agree on
@@ -286,14 +290,7 @@ function renderFilters(){
   const label=o=>f.k==='code'?o+' — '+uq(M.classes.filter(c=>c.Code===o).map(c=>c.Title)).join(', '):o;
   return `<div><label for="sel-${f.k}">${f.label}</label><select id="sel-${f.k}" data-k="${f.k}">
    <option value="">${esc(empty)}</option>${f.vals().map(o=>`<option value="${esc(o)}"${o===v?' selected':''}>${esc(label(o))}</option>`).join('')}</select></div>`}).join('');
- $('chips').innerHTML=H?[
-  `<span class="chip"><b>${esc(H.Code)}</b> ${esc(H.Title)}</span>`,
-  `<span class="chip">Batch: <b>${esc(H.Batches.join(', '))}</b></span>`,
-  `<span class="chip">${esc(H.Modality)}</span>`,
-  `<span class="chip">Enrollment: <b>${esc(H.EnrollmentSessions.join(', '))}</b></span>`,
-  `<span class="chip">Semester: <b>${esc(H.CurrentSession)}</b></span>`,
-  D?`<span class="chip"><b>${D.students.length}</b> students</span><span class="chip"><b>${dates.length}/${D.max}</b> classes</span>`:''
- ].join(''):''}
+}
 function renderToolbar(){
  const b=$('bEdit');b.textContent=editing?'Cancel':'✎ Edit attendance';b.disabled=!D||saving;
  const u=$('bUp');u.className='p'+(editing?' on':'');u.disabled=!editing||saving;
@@ -304,8 +301,7 @@ function renderToolbar(){
 function cellHTML(s,d,latest){
  const v=(att[s.StudentID]||{})[d];
  return `<td class="${latest?'latest':''}"><label class="cell" title="${v===undefined?'Not recorded':v===1?'Present':'Absent'}">
-  <input type="checkbox" class="cb${v===undefined?' blank':''}" data-s="${esc(s.StudentID)}" data-d="${d}"${v===1?' checked':''}${editing?'':' disabled'}>
-  <span class="mk ${v===undefined?'b':v===1?'p':'a'}">${v===undefined?'–':v===1?'P':'A'}</span></label></td>`}
+  <input type="checkbox" class="cb${v===undefined?' blank':''}" data-s="${esc(s.StudentID)}" data-d="${d}"${v===1?' checked':''}${editing?'':' disabled'}></label></td>`}
 function renderGrid(){
  const w=$('gridWrap'),keepL=w.scrollLeft,keepT=w.scrollTop;
  if(!H){
@@ -318,20 +314,23 @@ function renderGrid(){
   return}
  if(!D){w.innerHTML=`<div class="empty"><span class="spin"></span>Loading ${esc(H.Code)}…</div>`;return}
  const latest=dates[dates.length-1];
- const rows=D.students.map((s,i)=>({s,i})).filter(({s})=>!query||s.StudentID.toLowerCase().includes(query)||s.Name.toLowerCase().includes(query));
+ const rows=D.students.map((s,i)=>({s,i}));
  w.innerHTML=`<table class="g"><colgroup><col class="c-sl"><col class="c-id"><col class="c-name">${'<col class="c-d">'.repeat(dates.length)}<col class="c-tot"><col class="c-tot"><col class="c-mk"></colgroup>
  <thead><tr><th class="fz fz1">SL</th><th class="fz fz2" style="text-align:left;padding-left:9px">Student ID</th><th class="fz fz3" style="text-align:left;padding-left:9px">Name of the Students</th>
  ${dates.map(d=>`<th class="dh${d===latest?' latest':''}" data-day="${d}" title="${esc(longDate(d))} — tap for one-day view"><span class="dd1">${fd(d)}</span><span class="dd2">${wd(d)}</span>${editing?`<button class="mini" data-all="${d}" title="Mark all present / clear">☑</button><button class="mini" data-rm="${d}" title="Remove this date">✕</button>`:''}</th>`).join('')}
  <th>Total Class Held</th><th>Total Present</th><th>Marks / 10</th></tr></thead>
  <tbody>${rows.map(({s,i})=>{const held=heldOf(s.StudentID),pr=presentOf(s.StudentID);
-  return `<tr data-row="${esc(s.StudentID)}"><td class="fz fz1">${i+1}</td><td class="fz fz2 l id">${esc(s.StudentID)}</td><td class="fz fz3 l" title="${esc(s.Name)} (Batch ${esc(s.Batch)})">${esc(s.Name)}</td>
+  return `<tr data-row="${esc(s.StudentID)}"><td class="fz fz1">${i+1}</td><td class="fz fz2 l id" title="${esc(s.StudentID)}">${esc(maskId(s.StudentID))}</td><td class="fz fz3 l" title="${esc(s.Name)} (Batch ${esc(s.Batch)})">${esc(s.Name)}</td>
   ${dates.map(d=>cellHTML(s,d,d===latest)).join('')}
-  <td class="th">${held||''}</td><td class="tp">${held?pr:''}</td><td class="tm">${held?Math.round(pr/held*10):''}</td></tr>`}).join('')||`<tr><td colspan="${dates.length+6}" class="empty">No student matches “${esc(query)}”.</td></tr>`}</tbody>
+  <td class="th">${held||''}</td><td class="tp">${held?pr:''}</td><td class="tm">${held?Math.round(pr/held*10):''}</td></tr>`}).join('')}</tbody>
  <tfoot><tr><td class="fz fz1"></td><td class="fz fz2"></td><td class="fz fz3 l">Present</td>
  ${dates.map(d=>`<td class="${d===latest?'latest':''}" data-count="${d}">${dayCount(d)}/${D.students.length}</td>`).join('')}
  <td></td><td></td><td></td></tr></tfoot></table>`;
  w.querySelectorAll('.cb.blank').forEach(cb=>cb.indeterminate=true);
- if(scrollLatest){w.scrollLeft=w.scrollWidth;scrollLatest=false}
+ if(scrollLatest){const th=w.querySelectorAll('thead th'); // open with the latest date at the right edge, totals just beyond it
+  const frozen=[0,1,2].reduce((a,i)=>a+(th[i]?th[i].offsetWidth:0),0);
+  const dw=dates.length&&th[3]?th[3].offsetWidth:37;
+  w.scrollLeft=Math.max(0,frozen+dates.length*dw-w.clientWidth);scrollLatest=false}
  else{w.scrollLeft=keepL;w.scrollTop=keepT}}
 function renderAll(){renderFilters();renderToolbar();renderGrid();if(dayView)renderDay()}
 
@@ -345,8 +344,7 @@ function editOrCancel(){
 function setCell(id,d,v){ // v: 1 present, 0 absent
  (att[id]=att[id]||{})[d]=v;dirty=true;
  const cb=document.querySelector(`.cb[data-s="${CSS.escape(id)}"][data-d="${d}"]`);
- if(cb){cb.checked=v===1;cb.indeterminate=false;cb.classList.remove('blank');
-  const mk=cb.parentElement.querySelector('.mk');mk.textContent=v===1?'P':'A';mk.className='mk '+(v===1?'p':'a')}
+ if(cb){cb.checked=v===1;cb.indeterminate=false;cb.classList.remove('blank')}
  const row=document.querySelector(`tr[data-row="${CSS.escape(id)}"]`);
  if(row){const held=heldOf(id),pr=presentOf(id);
   row.querySelector('.th').textContent=held||'';row.querySelector('.tp').textContent=held?pr:'';
@@ -362,7 +360,6 @@ $('gridWrap').addEventListener('click',e=>{
  const mini=e.target.closest('.mini');
  if(mini){e.stopPropagation();return mini.dataset.rm?removeDate(mini.dataset.rm):markAll(mini.dataset.all)}
  const th=e.target.closest('th.dh');if(th)openDay(th.dataset.day)});
-$('q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();if(D)renderGrid()});
 function markAll(d){ensureEditing();
  const all=D.students.every(s=>(att[s.StudentID]||{})[d]===1);
  D.students.forEach(s=>(att[s.StudentID]=att[s.StudentID]||{})[d]=all?0:1);
@@ -412,7 +409,7 @@ function renderDay(){
  const keep=$('dayList').scrollTop;
  $('dayList').innerHTML=D.students.map((s,i)=>{const v=(att[s.StudentID]||{})[d];
   return `<div class="drow"><div class="who"><div class="nm">${i+1}. ${esc(s.Name)}</div>
-   <div class="sid">${esc(s.StudentID)} · Batch ${esc(s.Batch)}${v===undefined?' · <span class="nr">not recorded</span>':''}</div></div>
+   <div class="sid">${esc(maskId(s.StudentID))} · Batch ${esc(s.Batch)}${v===undefined?' · <span class="nr">not recorded</span>':''}</div></div>
    <div class="tg"><button class="${v===1?'onP':''}" onclick="daySet('${esc(s.StudentID)}',1)">Present</button>
    <button class="${v===0?'onA':''}" onclick="daySet('${esc(s.StudentID)}',0)">Absent</button>
    <button style="min-width:44px" title="Not recorded (blank)" onclick="daySet('${esc(s.StudentID)}',null)">–</button></div></div>`}).join('');
