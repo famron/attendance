@@ -5,7 +5,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#1a7f37">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--ac:#1a7f37;--ac-d:#146c2e;--bd:#d6dae0;--mut:#66707c;--bg:#eef1f4;--card:#fff;--soft:#f2faf4;--amber:#fff7e0;--wsl:34px;--wid:104px;--wname:162px}
+:root{--ac:#1a7f37;--ac-d:#146c2e;--bd:#d6dae0;--mut:#66707c;--bg:#eef1f4;--card:#fff;--soft:#f2faf4;--amber:#fff7e0;--wsl:34px;--wid:112px;--wname:162px}
 *{box-sizing:border-box}html,body{overflow-x:hidden}
 body{margin:0;font:15px Roboto,Arial,sans-serif;background:var(--bg);color:#14181d}
 button,input,select{font:inherit}
@@ -64,7 +64,8 @@ table.g col.c-d{width:30px}table.g col.c-tot{width:56px}table.g col.c-mk{width:4
 .g tbody td{height:36px;font-size:13.5px}
 .g tbody tr:hover td{background:#fafcfa}
 .g .l{text-align:left;padding:0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.g td.id{font-weight:700;font-size:11.5px;letter-spacing:-.2px;padding:0 5px}
+.g td.id{font-weight:700;font-size:11px;letter-spacing:-.2px;padding:0 4px;color:#111}
+.id .st,.sid .st{color:#a3abb5;font-weight:500} /* stationary ID digits grey, varying digits black */
 .g .fz{position:sticky;z-index:4;background:#fff}
 .g thead .fz{z-index:8;background:#f4f7f5}
 .g .fz1{left:0}.g .fz2{left:var(--wsl)}.g .fz3{left:calc(var(--wsl) + var(--wid));box-shadow:6px 0 6px -6px #0004}
@@ -139,7 +140,7 @@ table.t.dense td.l{padding:0 3px}
 .pg{bottom:0}}
 /* ---------- phones ---------- */
 @media (max-width:680px){
- :root{--wsl:30px;--wid:98px;--wname:118px}
+ :root{--wsl:30px;--wid:104px;--wname:118px}
  main{padding:8px}
  #topbar{padding:6px 8px;gap:6px}#topbar img{height:28px}#topbar .t{font-size:14px}#topbar .who{display:none}
  #topbar button{padding:6px 8px;font-size:12.5px;min-height:38px}
@@ -167,6 +168,7 @@ table.t.dense td.l{padding:0 3px}
  .g td.id{font-size:10.5px;padding:0 4px}
  .cell{height:46px}.cell input{width:22px;height:22px}
  /* freeze ONLY the Student ID column on phones; SL hidden, Name scrolls */
+ table.g col.c-sl{width:0} /* fixed layout: hiding the cells alone leaves a blank 30px column */
  .g th:nth-child(1),.g td:nth-child(1){display:none}
  .g .fz1,.g .fz3{position:static;box-shadow:none}
  .g .fz2{left:0;z-index:5;box-shadow:6px 0 6px -6px #0004}
@@ -252,7 +254,9 @@ const compatible=s=>M.classes.filter(c=>FIELDS.every(f=>!s[f.k]||f.has(c,s[f.k])
 const heldOf=id=>dates.filter(d=>(att[id]||{})[d]===0||(att[id]||{})[d]===1).length; // blank = not recorded, excluded
 const presentOf=id=>dates.filter(d=>(att[id]||{})[d]===1).length;
 const dayCount=d=>D?D.students.filter(s=>(att[s.StudentID]||{})[d]===1).length:0;
-const maskId=id=>{const s=String(id);return s.length>=13?'***'+s.slice(3,6)+'***'+s.slice(9,12)+'*'+s.slice(-2):s}; // 100261000513101 -> ***261***513*01 (screen only; print keeps the full ID)
+const maskId=id=>{const s=String(id);return s.length>=13?'***'+s.slice(3,6)+'***'+s.slice(9,12)+'*'+s.slice(-2):s}; // search helper only
+const idHTML=id=>{const s=String(id);if(s.length<13)return esc(s); // full ID: stationary digits grey, varying digits black
+ return `<span class="st">${esc(s.slice(0,3))}</span>${esc(s.slice(3,6))}<span class="st">${esc(s.slice(6,9))}</span>${esc(s.slice(9,12))}<span class="st">${esc(s.slice(12,13))}</span>${esc(s.slice(13))}`};
 
 /* ---------- selection: every dropdown always lists ALL of this teacher's values ---------- */
 function autoFill(){ // fill in whatever the remaining compatible classes all agree on
@@ -356,7 +360,7 @@ function renderGrid(){
  ${dates.map(d=>`<th class="dh${d===latest?' latest':''}" data-day="${d}" title="${esc(longDate(d))} — tap for one-day view"><span class="dd1">${fd(d)}</span><span class="dd2">${wd(d)}</span>${editing?`<button class="mini" data-all="${d}" title="Mark all present / clear">☑</button><button class="mini" data-rm="${d}" title="Remove this date">✕</button>`:''}</th>`).join('')}
  <th>Total Class Held</th><th>Total Present</th><th>Marks / 10</th></tr></thead>
  <tbody>${rows.map(({s,i})=>{const held=heldOf(s.StudentID),pr=presentOf(s.StudentID);
-  return `<tr data-row="${esc(s.StudentID)}"><td class="fz fz1">${i+1}</td><td class="fz fz2 l id" title="${esc(s.StudentID)}">${esc(maskId(s.StudentID))}</td><td class="fz fz3 l" title="${esc(s.Name)} (Batch ${esc(s.Batch)})">${esc(s.Name)}</td>
+  return `<tr data-row="${esc(s.StudentID)}"><td class="fz fz1">${i+1}</td><td class="fz fz2 l id" title="${esc(s.StudentID)}">${idHTML(s.StudentID)}</td><td class="fz fz3 l" title="${esc(s.Name)} (Batch ${esc(s.Batch)})">${esc(s.Name)}</td>
   ${dates.map(d=>cellHTML(s,d,d===latest)).join('')}
   <td class="th">${held||''}</td><td class="tp">${held?pr:''}</td><td class="tm">${held?Math.round(pr/held*10):''}</td></tr>`}).join('')||`<tr><td colspan="${dates.length+6}" class="empty">No student matches the search.</td></tr>`}</tbody>
  <tfoot><tr><td class="fz fz1"></td><td class="fz fz2"></td><td class="fz fz3 l">Present</td>
@@ -446,7 +450,7 @@ function renderDay(){
  const keep=$('dayList').scrollTop;
  $('dayList').innerHTML=D.students.map((s,i)=>{const v=(att[s.StudentID]||{})[d];
   return `<div class="drow"><div class="who"><div class="nm">${i+1}. ${esc(s.Name)}</div>
-   <div class="sid">${esc(maskId(s.StudentID))} · Batch ${esc(s.Batch)}${v===undefined?' · <span class="nr">not recorded</span>':''}</div></div>
+   <div class="sid">${idHTML(s.StudentID)} · Batch ${esc(s.Batch)}${v===undefined?' · <span class="nr">not recorded</span>':''}</div></div>
    <div class="tg"><button class="${v===1?'onP':''}" onclick="daySet('${esc(s.StudentID)}',1)">Present</button>
    <button class="${v===0?'onA':''}" onclick="daySet('${esc(s.StudentID)}',0)">Absent</button>
    <button style="min-width:44px" title="Not recorded (blank)" onclick="daySet('${esc(s.StudentID)}',null)">–</button></div></div>`}).join('');
